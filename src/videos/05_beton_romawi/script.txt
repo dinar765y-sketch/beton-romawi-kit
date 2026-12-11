@@ -1,0 +1,17 @@
+[hook1] Pantheon di Roma diresmikan tahun seratus dua puluh delapan.
+[hook2] Kubah betonnya masih utuh, dan sampai kini jadi kubah beton tanpa tulangan terbesar di dunia.
+[hook3] Sementara banyak beton modern rapuh hanya dalam beberapa dekade.
+[abu] Lama dikira rahasianya abu vulkanik dari Teluk Napoli.
+[putih] Tapi di dalam beton itu ada bongkahan putih kecil.
+[ceroboh] Para ahli mengira itu tanda tukang yang ceroboh mengaduk.
+[masic] Tahun dua ribu dua puluh tiga, tim Admir Masic dari MIT memeriksanya.
+[panas] Mereka menemukan bukti bahwa orang Romawi memakai kapur tohor, dicampur dalam keadaan panas.
+[cadangan] Bongkahan putih itu ternyata cadangan kalsium.
+[retak] Saat retak muncul, air meresap dan melarutkan kalsium itu, lalu kalsiumnya mengendap dan menambal retakan.
+[uji] Untuk mengujinya, mereka membuat beton modern dengan kapur tohor, lalu sengaja meretakkannya.
+[dua] Dalam dua minggu, retakannya menutup dan air berhenti mengalir.
+[kontrol] Beton yang sama tanpa kapur tohor tidak pernah menutup.
+[catatan] Tapi ini masih hipotesis, dan bukti terkuatnya berasal dari uji laboratorium.
+[emisi] Padahal semen menyumbang sampai delapan persen emisi gas rumah kaca dunia.
+[akhir1] Beton yang menambal retaknya sendiri bisa bertahan lebih lama.
+[akhir2] Dan kuncinya adalah bongkahan yang dulu dikira kesalahan.

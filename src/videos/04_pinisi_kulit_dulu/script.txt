@@ -1,0 +1,18 @@
+[hook1] Banyak kapal kayu di dunia dibangun dari rangkanya dulu.
+[hook2] Di Sulawesi Selatan, pembuat kapal pinisi melakukan kebalikannya.
+[hook3] Mereka membangun kulitnya dulu. Rangkanya belakangan.
+[nama] Ahlinya disebut panrita lopi.
+[lunas] Semuanya dimulai dari lunas, balok panjang di dasar kapal, diiringi upacara.
+[pasak] Lalu papan demi papan disambung dengan pasak kayu, secara tradisional tanpa paku besi.
+[kenapa] Karena kulitnya yang menentukan bentuk kapal, bukan rangkanya.
+[rangka] Rangka baru dipasang setelah kulitnya hampir jadi, sebagai penguat.
+[mitos] Orang sering bilang, kapal ini dibangun tanpa gambar sama sekali.
+[liebner] Tapi pakar maritim Horst Liebner menyebut anggapan itu keliru.
+[pola] Polanya ada, di kepala dan tradisi para pembuatnya, sampai letak pasak terakhir.
+[tarik] Saat kapal selesai, seluruh kampung menariknya ke laut.
+[unesco] Tahun dua ribu tujuh belas, UNESCO menetapkan seni pembuatan kapal ini sebagai warisan budaya takbenda.
+[catatan] Tapi ada satu catatan.
+[layar] Kata pinisi sebenarnya merujuk pada layar dan tiangnya.
+[mesin] Kini banyak kapal kayu bertiang layar sekadar aksesoris, digerakkan mesin.
+[akhir1] Kapal ini dimulai dari kulitnya.
+[akhir2] Ilmunya diwariskan dari tangan ke tangan.
