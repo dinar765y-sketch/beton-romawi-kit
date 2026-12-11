@@ -1,0 +1,15 @@
+name: Inspect Kit 3
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show kit files
+        run: |
+          echo '===== UNPACK ====='; unzip -p beton-romawi-kit-v2.zip .github/workflows/unpack-beton.yml
+          echo '===== RENDER ====='; unzip -p beton-romawi-kit-v2.zip .github/workflows/render-beton.yml
+          echo '===== PACKAGE ====='; unzip -p beton-romawi-kit-v2.zip package.json
