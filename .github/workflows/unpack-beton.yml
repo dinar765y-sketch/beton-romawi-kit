@@ -1,0 +1,42 @@
+# Unpack Beton Romawi KIT (05_beton_romawi)
+# Workflow ini ditambah manual via web UI, karena Actions tidak boleh
+# push workflow (GITHUB_TOKEN tidak bisa buat .github/workflows/).
+# Cara pakai: repo baru -> upload beton-romawi-kit-v2.zip ke root ->
+# Actions > "Unpack Beton Romawi" > Run workflow.
+# Workflow ini unzip, hapus zip, lalu commit SEMUA isi kit kecuali
+# workflow (.github/workflows/ di-reset + checkout, supaya file
+# workflow tidak ikut ter-commit).
+# Setelah jalan: cek tree repo, lalu tambah workflow render manual
+# via web UI (Create new file .github/workflows/render-beton.yml,
+# isi dari beton-romawi-kit-v2.zip), lalu Run workflow mode=full.
+# File zip: beton-romawi-kit-v2.zip (146 file, 964939 byte,
+# sha256: 90f0fc98dcd7b1d0c3c8f5ab4bd31ad9e3e63e7daa3c7f7c9faa9bd6e06e7
+# (dari mesin lokal pengirim).
+# Commit ini dibuat otomatis oleh workflow unpack (bukan manual).
+name: Unpack Beton Romawi
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack kit
+        run: |
+          unzip -o beton-romawi-kit-v2.zip
+          rm beton-romawi-kit-v2.zip
+          ls -la
+          test -f src/videos/05_beton_romawi/script.txt && echo "05_beton_romawi OK" || (echo "05_beton_romawi MISSING"; exit 1)
+          grep -q "LOOK_DOF" src/engine/look/look.ts && echo "LOOK_DOF OK" || (echo "LOOK_DOF MISSING"; exit 1)
+      - name: Commit kit (kecuali workflow)
+        run: |
+          git config user.name "beton-kit-upload"
+          git config user.email "beton-kit-upload@users.noreply.github.com"
+          git add -A
+          git reset -q -- .github/workflows/
+          git checkout -- .github/workflows/
+          git status --short
+          git commit -m "Beton Romawi KIT (05_beton_romawi)" || echo "nothing to commit"
+          git push
