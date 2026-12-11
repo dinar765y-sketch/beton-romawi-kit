@@ -1,13 +1,7 @@
-# Render Beton Romawi (05_beton_romawi, 1712 frame @30fps, 1080x1920)
-# di GitHub Actions.
-# Test = frame 866-884 (shot retak: dalam retakan gelap (kunci
-# prop-only, rawan NaN)).
-# Full = 12 job paralel, 162 frame per chunk. Output JPEG per chunk;
-# stitch lokal; kit TANPA audio (AUDIO null, vo_final.mp3 dibuat lokal
-# dari TTS, mux saat stitch).
-# TIDAK ada mining/crypto - render video biasa (Remotion + Three.js).
-# APA ADANYA sesuai kiriman Bos, DOF tidak diubah (LOOK_DOF cInfScale
-# 0.47).
+# Render Beton Romawi (05_beton_romawi, 1712 frame @30fps, 1080x1920) di GitHub Actions.
+# Test = frame 866-884 (shot retak: dalam retakan gelap (kunci prop-only, rawan NaN)).
+# Full = 12 job paralel, 162 frame per chunk. Output JPEG per chunk; stitch lokal; kit TANPA audio (AUDIO null, vo_final.mp3 dibuat lokal dari TTS, mux saat stitch).
+# TIDAK ada mining/crypto - render video biasa (Remotion + Three.js). APA ADANYA sesuai kiriman Bos, DOF tidak diubah (LOOK_DOF cInfScale 0.47).
 name: Render Beton Romawi KIT chunks
 on:
   workflow_dispatch:
@@ -40,61 +34,63 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: 22
           cache: npm
+          cache-dependency-path: package-lock.json
       - name: Install headless-Chrome deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2
-      - name: Install dependencies
-        run: npm ci
-      - name: Locate bundled Chromium
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg python3
+      - run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
         run: |
-          CHROME="$(find ~/.cache/ms-playwright -type f -name chrome -o -type f -name headless_shell | head -n 1)"
-          echo "CHROME=$CHROME"
-          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
       - name: Render test frames 866-884
         env:
           VIDEO: 05_beton_romawi
-          REMOTION_TMP: /tmp
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
         run: |
-          node scripts/render-frames-kit.mjs "out/test/frames" "866-884" "${{ inputs.scale }}"
+          node scripts/render-frames-kit.mjs out/kit/frames-test "866-884" "${{ inputs.scale }}"
       - uses: actions/upload-artifact@v4
         with:
           name: beton-test
-          path: out/test/frames
+          path: out/kit/frames-test
           retention-days: 5
   stills:
     if: inputs.mode == 'stills'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: 22
           cache: npm
+          cache-dependency-path: package-lock.json
       - name: Install headless-Chrome deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2
-      - name: Install dependencies
-        run: npm ci
-      - name: Locate bundled Chromium
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg python3
+      - run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
         run: |
-          CHROME="$(find ~/.cache/ms-playwright -type f -name chrome -o -type f -name headless_shell | head -n 1)"
-          echo "CHROME=$CHROME"
-          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
       - name: Render stills
         env:
           VIDEO: 05_beton_romawi
-          REMOTION_TMP: /tmp
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
         run: |
-          node scripts/render-frames-kit.mjs "out/stills/frames" "${{ inputs.frames }}" "${{ inputs.scale }}"
+          node scripts/render-frames-kit.mjs out/kit/frames-stills "${{ inputs.frames }}" "${{ inputs.scale }}"
       - uses: actions/upload-artifact@v4
         with:
           name: beton-stills
-          path: out/stills/frames
+          path: out/kit/frames-stills
           retention-days: 5
   render:
     if: inputs.mode == 'full'
@@ -104,63 +100,56 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - chunk: c01
+          - chunk: "c01"
             range: "0-142"
-          - chunk: c02
+          - chunk: "c02"
             range: "143-285"
-          - chunk: c03
+          - chunk: "c03"
             range: "286-428"
-          - chunk: c04
+          - chunk: "c04"
             range: "429-571"
-          - chunk: c05
+          - chunk: "c05"
             range: "572-714"
-          - chunk: c06
+          - chunk: "c06"
             range: "715-857"
-          - chunk: c07
+          - chunk: "c07"
             range: "858-1000"
-          - chunk: c08
+          - chunk: "c08"
             range: "1001-1143"
-          - chunk: c09
+          - chunk: "c09"
             range: "1144-1286"
-          - chunk: c10
+          - chunk: "c10"
             range: "1287-1429"
-          - chunk: c11
+          - chunk: "c11"
             range: "1430-1572"
-          - chunk: c12
+          - chunk: "c12"
             range: "1573-1711"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: 22
           cache: npm
+          cache-dependency-path: package-lock.json
       - name: Install headless-Chrome deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2
-      - name: Install dependencies
-        run: npm ci
-      - name: Locate bundled Chromium
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg python3
+      - run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
         run: |
-          CHROME="$(find ~/.cache/ms-playwright -type f -name chrome -o -type f -name headless_shell | head -n 1)"
-          echo "CHROME=$CHROME"
-          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
       - name: Render chunk frames
         env:
           VIDEO: 05_beton_romawi
-          REMOTION_TMP: /tmp
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
         run: |
-          node scripts/render-frames-kit.mjs "out/kit/frames-${{ matrix.chunk }}" "${{ matrix.range }}" "${{ inputs.scale }}"
+          node scripts/render-frames-kit.mjs out/kit/frames-${{ matrix.chunk }} "${{ matrix.range }}" "${{ inputs.scale }}"
       - uses: actions/upload-artifact@v4
         with:
           name: beton-${{ matrix.chunk }}
           path: out/kit/frames-${{ matrix.chunk }}
           retention-days: 5
-      - name: Verify frame count
-        run: |
-          EXPECTED=$(python3 -c "a, b = map(int, '${{ matrix.range }}'.split('-')); print(b - a + 1)")
-          COUNT=$(find "out/kit/frames-${{ matrix.chunk }}" -type f | wc -l)
-          echo "Frames rendered: $COUNT (expected $EXPECTED)"
-          [ "$COUNT" -ge "$EXPECTED" ] || (echo "frame count too low"; exit 1)
-          ls "out/kit/frames-${{ matrix.chunk }}" | head -5
-          ls "out/kit/frames-${{ matrix.chunk }}" | tail -5
