@@ -1,0 +1,16 @@
+name: Inspect Kit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List zip contents
+        run: |
+          ls -la
+          echo '--- ZIP LIST ---'
+          unzip -l beton-romawi-kit-v2.zip
+          echo '--- END ---'
