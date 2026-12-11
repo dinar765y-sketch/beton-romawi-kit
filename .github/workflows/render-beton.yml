@@ -81,7 +81,7 @@ jobs:
           if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
           echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
           test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
-      - name: Render stills
+      - name: Render stills frames
         env:
           VIDEO: 05_beton_romawi
           REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
